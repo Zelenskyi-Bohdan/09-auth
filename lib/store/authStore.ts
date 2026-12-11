@@ -15,4 +15,4 @@ export const useAuthStore = create<AuthStore>()((set) => ({
   clearUser: () => {
     set(() => ({ user: null }));
   },
-}));''
+}));
