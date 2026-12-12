@@ -106,13 +106,11 @@ export const getMe = async () => {
 // updateMe
 
 type UpdateUser = {
-  email: string;
   username: string;
 };
 
-export const updateMe = async ({ email, username }: UpdateUser): Promise<User> => {
+export const updateMe = async ({ username }: UpdateUser): Promise<User> => {
   const { data } = await api.patch<User>('/users/me', {
-    email,
     username
    });
 

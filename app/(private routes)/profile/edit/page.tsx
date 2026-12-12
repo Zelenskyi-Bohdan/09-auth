@@ -25,7 +25,6 @@ function EditProfilePage() {
 
         try {
             const newUsername = await updateMe({
-                email: user.email,
                 username
             });
             setUser(newUsername);
