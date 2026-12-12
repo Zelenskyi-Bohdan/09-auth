@@ -8,8 +8,13 @@ const publicRoutes = ['/sign-in', '/sign-up'];
 export async function proxy(request: NextRequest) {
   const cookieStore = await cookies();
 
-  const accessToken = request.cookies.get('accessToken')?.value;
-  const refreshToken = request.cookies.get('refreshToken')?.value;
+  const accessToken = cookieStore.get('accessToken')?.value;
+  const refreshToken = cookieStore.get('refreshToken')?.value;
+
+  const cookieHeader = cookieStore
+    .getAll()
+    .map(({ name, value }) => `${name}=${value}`)
+    .join('; ');
 
   const { pathname } = request.nextUrl;
 
@@ -28,7 +33,8 @@ export async function proxy(request: NextRequest) {
     }
 
     try {
-      const res = await checkSession(cookieStore.toString());
+      const res = await checkSession(cookieHeader);
+
 
       const setCookies = res.headers['set-cookie'];
 
