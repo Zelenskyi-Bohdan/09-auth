@@ -46,7 +46,7 @@ export default function NoteForm() {
     });
 
     return (
-            <form>
+            <form action={handleSubmit}>
                 <div className={css.formGroup}>
                     <label htmlFor="title">Title</label>
                 <input
@@ -55,7 +55,7 @@ export default function NoteForm() {
                     name="title"
                     onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setDraft({title: evt.target.value})}
                     className={css.input}
-                    defaultValue={draft.title}
+                    value={draft.title}
                     minLength={3}
                     maxLength={50}
                     required />
@@ -69,14 +69,14 @@ export default function NoteForm() {
                         rows={8}
                         onChange={(evt: React.ChangeEvent<HTMLTextAreaElement>) => setDraft({content: evt.target.value})}
                         className={css.textarea}
-                        defaultValue={draft.content}
+                        value={draft.content}
                         maxLength={500}
                     />
                 </div>
 
                 <div className={css.formGroup}>
                     <label htmlFor="tag">Tag</label>
-                    <select id="tag" name="tag" onChange={(evt: React.ChangeEvent<HTMLSelectElement>) => setDraft({tag: evt.target.value as NoteTag})} className={css.select} defaultValue={draft.tag} required>
+                    <select id="tag" name="tag" onChange={(evt: React.ChangeEvent<HTMLSelectElement>) => setDraft({tag: evt.target.value as NoteTag})} className={css.select} value={draft.tag} required>
                     <option value="Todo">Todo</option>
                     <option value="Work">Work</option>
                     <option value="Personal">Personal</option>
@@ -99,7 +99,6 @@ export default function NoteForm() {
                         type="submit"
                         className={css.submitButton}
                         disabled={createMutation.isPending}
-                        formAction={handleSubmit}
                     >
                         {createMutation.isPending ? 'Creating...' : 'Create note'}
                     </button>
