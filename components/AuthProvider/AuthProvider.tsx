@@ -10,8 +10,7 @@ type Props = {
 
 const AuthProvider = ({ children }: Props) => {
     const setUser = useAuthStore((state) => state.setUser);
-    const clearUser = useAuthStore((state) => state.clearUser);
-    const clearIsAuthenticated = useAuthStore((state) => state.clearIsAuthenticated);
+    const clearAuth = useAuthStore((state) => state.clearAuth);
     const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -22,14 +21,13 @@ const AuthProvider = ({ children }: Props) => {
             setUser(user);
             
         } catch {
-            clearUser();
-            clearIsAuthenticated();
+            clearAuth();
         } finally {
             setIsLoading(false);
         };
     };
     fetchUser();
-  }, [setUser, clearUser, clearIsAuthenticated]);
+  }, [setUser, clearAuth]);
 
     if (isLoading) {
         return <div>Loading...</div>;

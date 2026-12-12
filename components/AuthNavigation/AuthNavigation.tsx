@@ -8,15 +8,13 @@ import { logout } from "@/lib/api/clientApi";
 
 function AuthNavigation() {
     const user = useAuthStore((state) => state.user);
-    const clearUser = useAuthStore((state) => state.clearUser);
-    const clearIsAuthenticated = useAuthStore((state) => state.clearIsAuthenticated);
+    const clearAuth = useAuthStore((state) => state.clearAuth);
     const router = useRouter();
 
     const handleLogout = async () => {
         try {
             await logout();
-            clearUser();
-            clearIsAuthenticated();
+            clearAuth();
             router.push('/sign-in');
         } catch {
             console.error('Logout failed:');

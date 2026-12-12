@@ -5,8 +5,7 @@ type AuthStore = {
     isAuthenticated: boolean;
     user: User | null;
     setUser: (user: User) => void;
-    clearUser: () => void;
-    clearIsAuthenticated: () => void;
+    clearAuth: () => void;
 };
 
 export const useAuthStore = create<AuthStore>()((set) => ({
@@ -18,10 +17,10 @@ export const useAuthStore = create<AuthStore>()((set) => ({
             isAuthenticated: true
          }));
     },
-    clearUser: () => {
-        set(() => ({ user: null }));
-    },
-    clearIsAuthenticated: () => {
-        set(() => ({ isAuthenticated: false }))
+    clearAuth: () => {
+        set(() => ({
+            user: null,
+            isAuthenticated: false,
+        }));
     }
 }));
