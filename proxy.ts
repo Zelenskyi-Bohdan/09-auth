@@ -1,34 +1,32 @@
+
 import { NextRequest, NextResponse } from 'next/server';
-import { api } from './lib/api/api';
+import { checkSession } from './lib/api/serverApi';
 
 const privateRoutes = ['/notes', '/profile'];
 const publicRoutes = ['/sign-in', '/sign-up'];
 
 export async function proxy(request: NextRequest) {
-    const accessToken = request.cookies.get('accessToken')?.value;
-    const refreshToken = request.cookies.get('refreshToken')?.value;
-    
-    const { pathname } = request.nextUrl;
+  const accessToken = request.cookies.get('accessToken')?.value;
+  const refreshToken = request.cookies.get('refreshToken')?.value;
 
-        const isPrivateRoute = privateRoutes.some(
+  const { pathname } = request.nextUrl;
+
+  const isPrivateRoute = privateRoutes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
-    );
+  );
 
-    const isPublicRoute = publicRoutes.some(
+  const isPublicRoute = publicRoutes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
-    );
+  );
 
-    if (isPrivateRoute && !accessToken) {
+  // Private routes
+  if (isPrivateRoute && !accessToken) {
     if (!refreshToken) {
       return NextResponse.redirect(new URL('/sign-in', request.url));
     }
 
     try {
-      const res = await api.get('/auth/session', {
-        headers: {
-          Cookie: request.cookies.toString(),
-        },
-      });
+      const res = await checkSession(request.cookies.toString());
 
       const setCookies = res.headers['set-cookie'];
 
@@ -52,17 +50,14 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-    // Public routes
-    
+  // Public routes
   if (isPublicRoute && accessToken) {
-    return NextResponse.redirect(
-      new URL('/notes/filter/all', request.url)
-    );
+    return NextResponse.redirect(new URL('/profile', request.url));
   }
 
   return NextResponse.next();
 }
-    
-    export const config = {
-        matcher: ['/notes/:path*', '/profile/:path*', '/sign-in', '/sign-up']
-    };
+
+export const config = {
+  matcher: ['/notes/:path*', '/profile/:path*', '/sign-in', '/sign-up'],
+};

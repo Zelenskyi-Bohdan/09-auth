@@ -9,13 +9,15 @@ import { logout } from "@/lib/api/clientApi";
 function AuthNavigation() {
     const user = useAuthStore((state) => state.user);
     const clearUser = useAuthStore((state) => state.clearUser);
+    const clearIsAuthenticated = useAuthStore((state) => state.clearIsAuthenticated);
     const router = useRouter();
 
     const handleLogout = async () => {
         try {
             await logout();
             clearUser();
-            router.push('/');
+            clearIsAuthenticated();
+            router.push('/sign-in');
         } catch {
             console.error('Logout failed:');
         }
@@ -23,7 +25,7 @@ function AuthNavigation() {
 
     return user ? (
         <li>
-            <p className={css.userEmail}>{user?.email}</p>
+            <Link className={css.navigationLink} href="/profile">Profile</Link>
             <button className={css.logoutButton} onClick={handleLogout}>Logout</button>
         </li>
   ) : (

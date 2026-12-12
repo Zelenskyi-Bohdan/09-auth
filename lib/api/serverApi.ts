@@ -60,18 +60,14 @@ type CheckSessionResponse = {
   message: string;
 };
 
-export const checkSession = async () => {
-  const cookieStore = await cookies();
+export const checkSession = async (cookieHeader?: string) => {
+  const cookie = cookieHeader ?? (await cookies()).toString();
 
-  const res = await api.get<CheckSessionResponse>('/auth/session',
-    {
-      headers: {
-        Cookie: cookieStore.toString()
-      }
-    }
-  );
-
-  return res.data;
+  return api.get<CheckSessionResponse>('/auth/session', {
+    headers: {
+      Cookie: cookie,
+    },
+  });
 };
 
 // getMe
