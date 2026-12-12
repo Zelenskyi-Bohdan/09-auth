@@ -1,4 +1,4 @@
-
+import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { checkSession } from './lib/api/serverApi';
 
@@ -6,6 +6,8 @@ const privateRoutes = ['/notes', '/profile'];
 const publicRoutes = ['/sign-in', '/sign-up'];
 
 export async function proxy(request: NextRequest) {
+  const cookieStore = await cookies();
+
   const accessToken = request.cookies.get('accessToken')?.value;
   const refreshToken = request.cookies.get('refreshToken')?.value;
 
@@ -26,7 +28,7 @@ export async function proxy(request: NextRequest) {
     }
 
     try {
-      const res = await checkSession(request.cookies.toString());
+      const res = await checkSession(cookieStore.toString());
 
       const setCookies = res.headers['set-cookie'];
 
