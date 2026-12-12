@@ -21,20 +21,34 @@ function AuthNavigation() {
         }
     }
 
-    return user ? (
-        <li>
-            <Link className={css.navigationLink} href="/profile">Profile</Link>
-            <button className={css.logoutButton} onClick={handleLogout}>Logout</button>
-        </li>
-  ) : (
-        <>
+    return user ? (<>
       <li>
-	      <Link className={css.navigationLink} href="/sign-in">Login</Link>
+        <span>{user.username || user.email}</span>
       </li>
       <li>
-	      <Link className={css.navigationLink} href="/sign-up">Sign up</Link>
-	    </li>
+        <Link className={css.navigationLink} href="/profile">
+          Profile
+        </Link>
+      </li>
+      <li>
+        <button className={css.logoutButton} onClick={handleLogout}>
+          Logout
+        </button>
+      </li>
     </>
+  ) : (
+    <>
+      <li>
+        <Link className={css.navigationLink} href="/sign-in">
+          Login
+        </Link>
+      </li>
+      <li>
+        <Link className={css.navigationLink} href="/sign-up">
+          Sign up
+        </Link>
+      </li>
+        </>
     );
 }
 
