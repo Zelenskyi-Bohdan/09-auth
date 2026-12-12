@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CreateNoteData } from '@/lib/api/api'; 
+import type { CreateNoteData } from '@/lib/api/serverApi'; 
 
 type NoteStore = {
     draft: CreateNoteData;
